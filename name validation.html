@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM manipulation</title>
+</head>
+<body>
+    <h1>Learning DOM</h1>
+
+    <!-- Name validation -->
+
+   <input type="text" id="textinput" placeholder="Enter name">
+<button onclick="additem()">Add item</button>
+
+<ul id="listitem"></ul>
+
+<script>
+  var input = document.getElementById("textinput");
+  var ul = document.getElementById("listitem");
+
+  function additem() {
+    var value = input.value.trim();
+    if (value === "") return;
+
+    // Duplicate check (case-insensitive)
+    var items = ul.getElementsByTagName("li");
+    for (var i = 0; i < items.length; i++) {
+      if (items[i].innerText.toLowerCase() === value.toLowerCase()) {
+        alert("This name already exists!");
+        input.value = "";
+        return;
+      }
+    }
+
+    // Create li
+    var li = document.createElement("li");
+    li.innerText = value;
+
+    // Click name to remove
+    li.onclick = function () {
+      this.remove();
+    };
+
+    ul.appendChild(li);
+    input.value = "";
+  }
+</script>
+
+
+
+
+</body>
+    </html>
+
+
+
+    

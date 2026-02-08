@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM manipulation</title>
+</head>
+<body>
+    <h1>Learning DOM</h1>
+    
+      <!-- Removing the element from list -->
+<input type="text" id="textinput">
+<button id="addbtn" onclick="additem()">Add item </button>
+<ul id="listitem"></ul>
+
+<script>
+    var input=document.getElementById("textinput")
+     var ul=document.getElementById("listitem")
+
+    function additem(){
+
+        if(input.value==="")
+        return
+
+        var li=document.createElement("li")
+        li.innerText=input.value
+
+        li.onclick=function(){
+            li.remove();
+        }
+
+        ul.appendChild(li)
+        input.value=""
+
+
+    }
+</script>
+</body>
+</html>
